@@ -1,0 +1,20 @@
+{
+  "name": "roadlab",
+  "description": "A browser-based procedural road geometry generation, visualization and validation toolkit for game development.",
+  "version": "0.1.0-experimental",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/core/road-geometry.js && node --check src/core/road-validation.js && node --check src/ui/app.js && node --check src/render/plan-view.js && node --check src/render/perspective-view.js && node --check src/render/elevation-profile.js && node --check src/io/road-project.js && node --check src/io/glb-export.js && node --check tests/browser.e2e.mjs && node --check tests/preset-export-regression.test.mjs && node --check scripts/generate-sample-exports.mjs && node --check scripts/build-static-site.mjs && node --check scripts/run-distribution-e2e.mjs",
+    "test:e2e": "node tests/browser.e2e.mjs",
+    "build:static": "node scripts/build-static-site.mjs",
+    "test:e2e:distribution": "node scripts/run-distribution-e2e.mjs",
+    "build:examples": "node scripts/generate-sample-exports.mjs"
+  },
+  "devDependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Sweeping curve",
+  "settings": {
+    "lanes": 2,
+    "samplesPerSpan": 18,
+    "sampleSpacingMeters": 4
+  },
+  "controlPoints": [
+    {
+      "x": 0,
+      "z": 0,
+      "elevation": 0,
+      "width": 8,
+      "crossfallPercent": 1
+    },
+    {
+      "x": 2,
+      "z": 24,
+      "elevation": 0.2,
+      "width": 8,
+      "crossfallPercent": 1
+    },
+    {
+      "x": 12,
+      "z": 47,
+      "elevation": 0.5,
+      "width": 9,
+      "crossfallPercent": 1
+    },
+    {
+      "x": 29,
+      "z": 64,
+      "elevation": 1,
+      "width": 9,
+      "crossfallPercent": 0
+    }
+  ]
+}

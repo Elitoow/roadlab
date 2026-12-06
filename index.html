@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-based procedural road geometry generation, visualization and validation toolkit for game development.">
+  <meta name="theme-color" content="#10161d">
+  <title>RoadLab — road geometry workbench</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./" aria-label="RoadLab home"><span class="brand-mark">R</span><span>ROADLAB<small>PAVI LAB · ROAD GEOMETRY</small></span></a><div class="top-meta"><span class="local-pill"><i></i> SIMULATED GEOMETRY</span><span class="unit-pill">METERS · X / Y / Z</span></div></header>
+  <main class="app-shell">
+    <section class="intro"><div><p class="eyebrow">PAVI LAB · EXPERIMENTAL ROAD GEOMETRY TOOLKIT</p><h1>Road geometry, <em>made inspectable.</em></h1><p class="lede">Edit synthetic control points, inspect segment diagnostics, and export the generated mesh.</p></div><div class="intro-actions"><label class="select-label" for="example-select">SYNTHETIC PRESET</label><select id="example-select"><option value="straight">Straight · 40 m</option><option value="curve">Sweeping curve</option><option value="s-curves">S-curves</option><option value="hill">Hill profile</option><option value="variable-width">Variable width</option></select></div></section>
+    <section class="toolbar" aria-label="Project actions"><div class="project-name-wrap"><label for="project-name">PROJECT</label><input id="project-name" value="Straight · 40 m" maxlength="80"></div><div class="toolbar-actions"><button id="open-json" class="button secondary">Open JSON</button><input id="file-input" type="file" accept=".json,application/json" hidden><button id="save-json" class="button secondary">Save JSON</button><button id="export-glb" class="button primary">Export GLB</button></div></section>
+    <section class="workbench">
+      <aside class="panel editor-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ROAD DEFINITION</p><h2>Control points</h2></div><span id="point-count" class="count-badge">2 PTS</span></div><p class="panel-help">Drag a point in plan view, or edit coordinates, elevation, width and crossfall here. Units are meters.</p>
+        <div class="point-table-wrap"><table class="point-table"><thead><tr><th>PT</th><th>X</th><th>Z</th><th>Y</th><th>WIDTH</th><th>CROSS</th></tr></thead><tbody id="point-rows"></tbody></table></div>
+        <div class="row-actions"><button id="add-point" class="button small secondary">+ Add point</button><button id="remove-point" class="button small quiet">Remove selected</button></div>
+        <div class="divider"></div><p class="eyebrow">ROAD PARAMETERS</p>
+        <div class="param-grid">
+          <label>Lane count <span class="unit">1–6</span><input id="lanes" type="number" min="1" max="6" step="1" value="2"></label>
+          <label>Target station spacing <span class="unit">m · 0.5–100</span><input id="spacing" type="number" min="0.5" max="100" step="0.5" value="4"></label>
+          <label>Curve approximation <span class="unit">samples / span</span><input id="samples" type="number" min="4" max="48" step="1" value="12"></label>
+        </div>
+        <details class="diagnostic-settings"><summary>Advisory thresholds <span>(editable software checks)</span></summary><div class="param-grid"><label>Min. radius / width <input id="limit-radius" type="number" min="0" max="100" step="0.1" value="2"></label><label>Max. grade warning <span class="unit">%</span><input id="limit-grade" type="number" min="0.1" max="1000" step="0.5" value="12"></label><label>Min. segment warning <span class="unit">m</span><input id="limit-segment" type="number" min="0" max="100" step="0.1" value="0.5"></label></div><p>These thresholds are configurable diagnostics, not road-design limits or standards.</p></details>
+        <div class="view-toggles"><label><input id="wireframe" type="checkbox"> Wireframe</label><button id="reset-camera" class="button small quiet">Reset camera</button></div>
+        <div id="validation" class="validation" role="status" aria-live="polite"></div>
+        <section class="segment-panel"><div class="panel-heading"><div><p class="eyebrow">DIAGNOSTICS</p><h2>Segments</h2></div><span id="diagnostic-count" class="count-badge">0 ISSUES</span></div><label class="segment-jump">Select segment <span><input id="segment-index" type="number" min="1" value="1"><button id="select-segment" class="button small secondary">Go</button></span></label><div id="diagnostic-list" class="diagnostic-list"></div><p id="segment-readout" class="segment-readout">Select a segment in either synchronized view or use Go.</p></section>
+      </aside>
+      <section class="visual-column"><div class="view-grid">
+        <article class="panel view-card plan-card"><div class="view-heading"><div><p class="eyebrow">01 · EDIT & DIAGNOSE</p><h2>Plan view</h2></div><span class="view-note">DRAG POINTS · CLICK SEGMENT</span></div><canvas id="plan-canvas" aria-label="Editable top-down generated road geometry view"></canvas></article>
+        <article class="panel view-card perspective-card"><div class="view-heading"><div><p class="eyebrow">02 · INSPECT</p><h2>Perspective mesh</h2></div><span class="view-note">DRAG TO ORBIT · WHEEL TO ZOOM · CLICK SEGMENT</span></div><canvas id="perspective-canvas" aria-label="Perspective view of generated road mesh"></canvas></article>
+      </div>
+      <article class="panel profile-card"><div class="view-heading"><div><p class="eyebrow">03 · SLOPE</p><h2>Elevation by station</h2></div><span class="view-note">Y ELEVATION · STATION METERS</span></div><canvas id="profile-canvas" aria-label="Longitudinal elevation profile"></canvas></article>
+      <section class="stats-grid" aria-label="Geometry statistics"><div class="stat-card"><span>PLAN LENGTH</span><strong id="stat-length">—</strong></div><div class="stat-card"><span>RADIUS · MIN</span><strong id="stat-radius">—</strong></div><div class="stat-card"><span>LONG. GRADE · MAX</span><strong id="stat-grade">—</strong></div><div class="stat-card"><span>VERTICES / TRIANGLES</span><strong id="stat-mesh">—</strong></div><div class="stat-card"><span>WIDTH · MIN–MAX</span><strong id="stat-width">—</strong></div><div class="stat-card"><span>CROSSFALL · MAX ABS</span><strong id="stat-crossfall">—</strong></div><div class="stat-card"><span>SAMPLES / MAX GAP</span><strong id="stat-resolution">—</strong></div><div class="stat-card"><span>3D LENGTH</span><strong id="stat-spatial-length">—</strong></div></section>
+      <p class="disclaimer">Experimental segment geometry toolkit. Diagnostics are software checks only; this is not engineering approval or road-standard compliance.</p></section>
+    </section>
+  </main><footer><span>ROADLAB · EXPERIMENTAL TOOLKIT</span><span>Local processing · simulated geometry · <a href="./THIRD_PARTY_NOTICES.html">Third-party notices</a> · <a href="./LICENSE_STATUS.html">License status</a></span></footer>
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>
+
+
