@@ -1,6 +1,6 @@
 # RoadLab
 
-**RoadLab is a browser-based procedural road geometry generation, visualization and validation toolkit for game development.** It is an experimental PAVI Lab project that operates on synthetic road segments locally in the browser.
+RoadLab is a browser tool for editing synthetic road control points, checking segment geometry, and exporting a generated mesh. It runs locally in the browser.
 
 > This is not road-engineering software. It is not certified, physically validated, or tested for real-world safety. No Unity, Blender, Unreal, manufacturing, or simulator compatibility is claimed.
 
