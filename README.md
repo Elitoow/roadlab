@@ -1,5 +1,9 @@
 # RoadLab
 
+> **Live demo:** [https://elitoow.github.io/roadlab/](https://elitoow.github.io/roadlab/)
+
+![RoadLab Desktop Workbench](captures/roadlab-desktop.png)
+
 RoadLab is a browser tool for editing synthetic road control points, checking segment geometry, and exporting a generated mesh. It runs locally in the browser.
 
 > This is not road-engineering software. It is not certified, physically validated, or tested for real-world safety. No Unity, Blender, Unreal, manufacturing, or simulator compatibility is claimed.
