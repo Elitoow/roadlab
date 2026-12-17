@@ -70,3 +70,10 @@ O proprietário autorizou a licença MIT para o código próprio do RoadLab e ex
 
 For English, see [README.md](README.md).
 
+## Histórico do projeto
+
+- **Publicação:** repositório criado em 2026-12-07.
+- **Linha de origem:** Nova implementação pública iniciada em 06/12/2026 (segundo o autor); o código do RoadLab R3 privado anterior (novembro de 2026) não foi copiado.
+- **Último push verificado:** 2026-12-16. Estado: experimental.
+- **Desenvolvimento e uso de IA:** A maior parte do código foi gerada com assistentes de IA (incluindo Codex, ChatGPT e Claude) sob a direção do autor; algumas partes foram escritas pelo autor. Não se reivindica autoria linha a linha. Contribuição do autor: requisitos, direção técnica, conhecimento do domínio, testes, avaliação de qualidade, integração e decisões.
+- **Limites:** Experimental; limitações e resultados negativos estão documentados.

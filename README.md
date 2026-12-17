@@ -74,3 +74,10 @@ The owner authorized MIT for RoadLab project-owned code and authorized synthetic
 
 For Brazilian Portuguese, see [README.pt-BR.md](README.pt-BR.md).
 
+## Project History
+
+- **Public release:** repository created 2026-12-07.
+- **Lineage:** A new public implementation started on 2026-12-06 (per the owner); code from the earlier private RoadLab R3 (November 2026) was not copied.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
+- **Limits:** Experimental; limitations and negative results are kept in the docs.
